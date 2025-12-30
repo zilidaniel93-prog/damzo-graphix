@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO -->
+<meta name="description" content="Portfolio professionnel de Daniel Zili, photographe et vidéaste – DAMZO Graphix. Découvrez mes réalisations en photo et vidéo.">
+<meta name="keywords" content="photographe, vidéaste, portfolio, DAMZO Graphix, Daniel Zili, photo, vidéo">
+<meta name="author" content="Daniel Zili">
+
+<title>DAMZO Graphix | Portfolio Professionnel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0b0d12;
+  --card: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #ffffff;
+  --muted: #b7b7c9;
+  --accent: #7c8cff;
+  --accent-2: #9bffd9;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--text); overflow-x:hidden; }
+
+a { text-decoration:none; color:inherit; }
+
+/* LOGO */
+.logo {
+  position: fixed; top:20px; left:20px;
+  font-size:1.8rem; font-weight:700;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 1000;
+}
+
+/* MENU STICKY ANIME */
+nav {
+  position: fixed; top:0; left:0; width:100%;
+  background: rgba(11,13,18,0.7);
+  backdrop-filter: blur(10px);
+  display:flex; justify-content:center; gap:30px;
+  padding:15px; z-index:1000;
+  transform: translateY(-100px);
+  transition: transform 0.5s ease;
+}
+nav.show { transform: translateY(0); }
+nav a { color: var(--muted); font-weight:500; transition: color 0.3s; }
+nav a:hover { color: var(--accent-2); }
+
+/* PAGES SPA */
+.page {
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  transition: all 0.8s ease;
+  opacity:0; pointer-events:none;
+  padding:20px;
+}
+.page.active { opacity:1; pointer-events:auto; }
+
+/* VIDEO DE FOND */
+.background-video {
+  position:absolute; top:0; left:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  z-index:-1;
+  filter: brightness(0.6);
+}
+
+/* HERO TEXT */
+.hero-text { text-align:center; margin-bottom:50px; }
+.hero-text h1 { font-size:3rem; margin-bottom:10px; }
+.hero-text h1 span { background: linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-text p { font-size:1.2rem; color:#ccc; }
+
+/* BOUTONS HERO */
+.buttons { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+.btn {
+  padding:14px 34px;
+  border-radius:40px;
+  font-weight:600;
+  cursor:pointer;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn:hover { transform: translateY(-3px); box-shadow:0 10px 25px rgba(124,140,255,0.4); }
+
+/* CONTENU PAGES PROJETS & VIDEOS */
+.content { max-width:900px; padding:20px; text-align:center; }
+.content h2 { font-size:2.5rem; margin-bottom:20px; }
+.content p { font-size:1.1rem; color:#ccc; }
+.back-btn { margin-top:30px; padding:10px 20px; border-radius:20px; background: transparent; border:2px solid var(--accent); color:var(--accent); cursor:pointer; }
+
+/* Effets d’apparition */
+.fade-in { opacity:0; transform:translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.fade-in.show { opacity:1; transform:translateY(0); }
+
+/* Hover animé pour photos/vidéos */
+.photo-thumb, .video-thumb {
+  width:100%; max-width:600px; border-radius:15px; cursor:pointer;
+  margin-top:20px; transition: transform 0.3s, box-shadow 0.3s;
+}
+.photo-thumb:hover, .video-thumb:hover { transform: scale(1.05); box-shadow:0 10px 25px rgba(124,140,255,0.4); }
+
+/* FORMULAIRE CONTACT */
+form { margin-top:30px; display:grid; gap:15px; max-width:500px; margin:auto; }
+input, textarea { padding:12px 15px; border-radius:10px; border:1px solid var(--border); background: var(--card); color: var(--text); font-family: inherit; }
+textarea { resize: vertical; min-height:120px; }
+
+/* BOUTONS FLOTTANTS CONTACT */
+.whatsapp-float, .telegram-float {
+  position:fixed; bottom:25px; width:60px; height:60px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; z-index:1000; cursor:pointer;
+  transition: transform 0.3s;
+}
+.whatsapp-float { right:25px; background:#25D366; animation: pulse 1.8s infinite; }
+.whatsapp-float img { width:32px; height:32px; }
+.telegram-float { right:95px; background:#0088cc; }
+.telegram-float img { width:32px; height:32px; }
+.telegram-float:hover, .whatsapp-float:hover { transform: scale(1.1); }
+
+@keyframes pulse {
+  0% { box-shadow:0 0 0 0 rgba(37,211,102,0.6); }
+  70% { box-shadow:0 0 0 20px rgba(37,211,102,0); }
+  100% { box-shadow:0 0 0 0 rgba(37,211,102,0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGO -->
+<div class="logo">DAMZO Graphix</div>
+
+<!-- MENU -->
+<nav id="menu">
+  <a href="#" onclick="showPage('home')">Accueil</a>
+  <a href="#" onclick="showPage('projects')">Projets</a>
+  <a href="#" onclick="showPage('videos')">Vidéos</a>
+  <a href="#" onclick="showPage('contact')">Contact</a>
+</nav>
+
+<!-- PAGE ACCUEIL -->
+<div id="home" class="page active">
+  <video class="background-video" autoplay muted loop>
+    <source src="video1.mp4" type="video/mp4">
+  </video>
+  <div class="hero-text fade-in">
+    <h1>Bienvenue sur <span>DAMZO Graphix</span></h1>
+    <p>Photographe & Vidéaste – Découvrez mes réalisations</p>
+  </div>
+  <div class="buttons fade-in">
+    <div class="btn" onclick="showPage('projects')">Mes Projets</div>
+    <div class="btn" onclick="showPage('videos')">Mes Vidéos</div>
+    <div class="btn" onclick="showPage('contact')">Contact</div>
+  </div>
+</div>
+
+<!-- PAGE PROJETS -->
+<div id="projects" class="page">
+  <div class="content">
+    <h2>Mes Projets</h2>
+    <p>Voici quelques-unes de mes réalisations photographiques.</p>
+    <img src="photo1.jpg" class="photo-thumb fade-in">
+    <img src="photo2.jpg" class="photo-thumb fade-in">
+    <img src="photo3.jpg" class="photo-thumb fade-in">
+    <button class="back-btn" onclick="showPage('home')">Retour à l'accueil</button>
+  </div>
+</div>
+
+<!-- PAGE VIDEOS -->
+<div id="videos" class="page">
+  <div class="content">
+    <h2>Mes Vidéos</h2>
+    <p>Découvrez mes projets vidéo récents.</p>
+    <video controls class="video-thumb fade-in"><source src="video1.mp4" type="video/mp4"></video>
+    <video controls class="video-thumb fade-in"><source src="video2.mp4" type="video/mp4"></video>
+    <video controls class="video-thumb fade-in"><source src="video3.mp4" type="video/mp4"></video>
+    <video controls class="video-thumb fade-in"><source src="video4.mp4" type="video/mp4"></video>
+    <button class="back-btn" onclick="showPage('home')">Retour à l'accueil</button>
+  </div>
+</div>
+
+<!-- PAGE CONTACT -->
+<div id="contact" class="page">
+  <div class="content">
+    <h2>Contact</h2>
+    <p>
+      📧 Email : zilidaniel93@icloud.com<br>
+      📷 Instagram : <a href="https://instagram.com/zili8045" target="_blank" style="color:#9bffd9;">@zili8045</a><br>
+      📞 WhatsApp : +237 673 856 922<br>
+      📲 Telegram : +237 658 906 259
+    </p>
+    <form>
+      <input type="text" placeholder="Votre nom" required>
+      <input type="email" placeholder="Votre email" required>
+      <textarea placeholder="Votre message" required></textarea>
+      <button type="submit" class="btn btn-primary">Envoyer</button>
+    </form>
+    <button class="back-btn" onclick="showPage('home')">Retour à l'accueil</button>
+  </div>
+</div>
+
+<!-- BOUTONS FLOTTANTS -->
+<a href="https://wa.me/237673856922?text=Bonjour%20DAMZO%20Graphix%20👋%20Je%20souhaite%20avoir%20plus%20d'informations%20sur%20vos%20services." class="whatsapp-float" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+<a href="https://t.me/+237658906259" class="telegram-float" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram">
+</a>
+
+<script>
+// TRANSITIONS PAGES SPA
+function showPage(pageId){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo(0,0);
+  fadeInElements();
+}
+
+// FADE IN ELEMENTS
+function fadeInElements(){
+  document.querySelectorAll('.fade-in').forEach((el, index) => {
+    el.classList.remove('show');
+    setTimeout(()=> el.classList.add('show'), index*200);
+  });
+}
+
+// MENU STICKY ANIME
+let lastScrollTop = 0;
+window.addEventListener('scroll', () => {
+  const menu = document.getElementById('menu');
+  let st = window.pageYOffset || document.documentElement.scrollTop;
+  if(st > lastScrollTop){ menu.classList.remove('show'); } else { menu.classList.add('show'); }
+  lastScrollTop = st <= 0 ? 0 : st;
+});
+
+// INITIAL FADE-IN
+fadeInElements();
+document.getElementById('menu').classList.add('show');
+</script>
+
+</body>
+</html>
